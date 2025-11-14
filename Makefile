@@ -1,11 +1,12 @@
-.PHONY: help install test-template clean
+.PHONY: help install test test-shell clean
 
 help:
 	@echo "Cookiecutter Python Web App Template"
 	@echo ""
 	@echo "Available targets:"
 	@echo "  make install        - Install development dependencies"
-	@echo "  make test-template  - Run end-to-end template tests"
+	@echo "  make test           - Run end-to-end template tests"
+	@echo "  make test-shell     - Generate test project and open interactive shell"
 	@echo "  make clean          - Remove test artifacts and caches"
 
 install:
@@ -17,6 +18,10 @@ test:
 	@echo "Running end-to-end template tests..."
 	uv run pytest tests/ -v
 	@echo "✓ All tests passed"
+
+test-shell:
+	@echo "Generating test project and opening interactive shell..."
+	@uv run python scripts/test_shell.py
 
 clean:
 	@echo "Cleaning up..."
