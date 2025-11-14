@@ -1,0 +1,18 @@
+[project]
+name = "cookiecutter-python-webapp"
+version = "0.1.0"
+description = "Cookiecutter template for Python web applications with JavaScript frontend"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = [
+    "cookiecutter>=2.6.0",
+    "pytest>=8.3.3",
+    "requests>=2.32.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]

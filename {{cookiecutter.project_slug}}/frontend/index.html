@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{ cookiecutter.project_description }}" />
+    <title>{{ cookiecutter.project_name }}</title>
+    <link rel="stylesheet" href="/src/styles/reset.css" />
+    <link rel="stylesheet" href="/src/styles/variables.css" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>{{ cookiecutter.project_name }}</h1>
+        <p>{{ cookiecutter.project_description }}</p>
+      </header>
+
+      <main>
+        <section class="users-section">
+          <h2>Users</h2>
+
+          <div class="create-user">
+            <h3>Create New User</h3>
+            <form id="create-user-form">
+              <div class="form-group">
+                <label for="user-name">Name:</label>
+                <input type="text" id="user-name" name="name" required />
+              </div>
+              <div class="form-group">
+                <label for="user-email">Email:</label>
+                <input type="email" id="user-email" name="email" required />
+              </div>
+              <button type="submit">Create User</button>
+            </form>
+          </div>
+
+          <div class="users-list">
+            <h3>All Users</h3>
+            <div id="loading" class="loading">Loading...</div>
+            <div id="error" class="error" style="display: none;"></div>
+            <ul id="users-list"></ul>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Built with FastAPI + Vite</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
